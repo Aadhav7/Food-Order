@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BITE GO Gallery Ultra</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:linear-gradient(135deg,#fff1e6,#ffe0cc);
+}
+
+/* NAV */
+.nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 25px;
+background:rgba(255,255,255,0.9);
+backdrop-filter:blur(10px);
+position:sticky;
+top:0;
+z-index:1000;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav h2{
+color:#ff511c;
+}
+
+.nav a{
+margin:0 8px;
+text-decoration:none;
+color:#333;
+font-weight:bold;
+}
+
+.nav a:hover{
+color:#ff511c;
+}
+
+/* HEADER */
+header{
+text-align:center;
+padding:18px;
+font-size:22px;
+font-weight:bold;
+color:white;
+background:linear-gradient(90deg,#ff6b3d,#ff3d77);
+}
+
+/* SEARCH */
+.searchBox{
+text-align:center;
+margin:15px;
+}
+
+.searchBox input{
+width:80%;
+max-width:400px;
+padding:10px;
+border-radius:20px;
+border:1px solid #ccc;
+outline:none;
+}
+
+/* GRID */
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:10px;
+padding:15px;
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.7);
+backdrop-filter:blur(8px);
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card img{
+width:100%;
+height:110px;
+object-fit:cover;
+}
+
+.card h4{
+padding:8px;
+text-align:center;
+font-size:13px;
+color:#ff511c;
+}
+
+footer{
+text-align:center;
+padding:15px;
+background:#222;
+color:white;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="nav">
+<h2>🍔 BITE GO Gallery Ultra</h2>
+<div>
+<a href="home.html">Home</a>
+<a href="menu.html">Menu</a>
+<a href="service.html">Service</a>
+<a href="about.html">About</a>
+<a href="gallery.html">Gallery</a>
+</div>
+</div>
+
+<header>🔥 Premium Food Gallery (100+ Items)</header>
+
+<!-- SEARCH -->
+<div class="searchBox">
+<input type="text" id="search" placeholder="Search food...">
+</div>
+
+<div class="container" id="gallery"></div>
+
+<footer>© 2026 BITE GO Ultra</footer>
+
+<script>
+
+const foods = [
+"Burger","Pizza","Chicken","Fries","Hot Dog","Sandwich","Wrap",
+"Coke","Pepsi","Juice","Milkshake","Coffee","Tea",
+"Cake","Donut","Muffin","Bread","Brownie","Cookie",
+"Latte","Cappuccino","Espresso","Pasta","Waffles"
+];
+
+let gallery = document.getElementById("gallery");
+let items = [];
+
+for(let i=1;i<=120;i++){
+let name = foods[i % foods.length] + " " + i;
+
+let card = document.createElement("div");
+card.className = "card";
+card.innerHTML = `
+<img src="https://picsum.photos/200?random=${i}">
+<h4>${name}</h4>
+`;
+
+gallery.appendChild(card);
+items.push(card);
+}
+
+/* SEARCH FUNCTION */
+document.getElementById("search").addEventListener("input",function(){
+let value = this.value.toLowerCase();
+
+items.forEach(card=>{
+let text = card.innerText.toLowerCase();
+card.style.display = text.includes(value) ? "block" : "none";
+});
+});
+
+</script>
+
+</body>
+</html>

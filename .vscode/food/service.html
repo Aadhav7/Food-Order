@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *,::after,::before{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body{
+                margin: 0 100px;
+                background-color: #ffeae0;
+            }
+
+            .nav{
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 30px 0;
+            }
+
+            .nav .logo h1{
+                font-weight: 600;
+                font-family: sans-serif;
+                color: #000000;
+            }
+
+            .nav .logo b{
+                color: #ff511c;
+            }
+
+            .nav ul{
+                display: flex;
+                list-style: none;
+            }
+
+            .nav ul li{
+                margin-right: 30px;
+            }
+
+            .nav ul li a{
+                text-decoration: none;
+                color: #000000;
+                font-weight: 500;
+                font-family: sans-serif;
+                font-size: 17px;
+            }
+
+            .nav ul .active::after{
+                content: '';
+                width: 50%;
+                height: 3px;
+                background-color: #ff511c;
+                display: flex;
+                position: relative;
+                margin-left: 10px;
+            }
+
+            input{
+                padding: 10px 20px;
+                cursor: pointer;
+                font-weight: 600;
+            }
+
+            .signin{
+                background: transparent;
+                border: none;
+            }
+
+            .signup{
+                background: #ff511c;
+                color: #ffffff;
+                outline: none;
+                border: none;
+                border-radius: 5px;
+            }
+            
+            .content{
+                display: grid;
+                grid-template-columns: 50% auto;
+                gap: 30px;
+                margin-top: 120px;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+            }
+
+            .content .content-left{
+                display: block;
+                width: 100%;
+            }
+
+            .content .content-left .info{
+                max-width: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .content .content-left .info h2{
+                font-size: 60px;
+                font-family: sans-serif;
+                margin-bottom: 30px;
+            }
+
+            .content .content-left .info p{
+                font-size: 23px;
+                line-height: 2pc;
+                margin-bottom: 30px;
+                font-family: sans-serif;
+            }
+
+            .content .content-left button{
+                padding: 10px 23px;
+                background-color: #ff511c;
+                color: #ffffff;
+                border-radius: 5px;
+                border: none;
+                cursor: pointer;
+            }
+
+            .content .content-left button:hover{
+                background-color:rgb(255, 143, 69);
+                color: #000000;
+            }
+
+            .content .content-right{
+                display: block;
+                width: 100%;
+            }
+
+            .content .content-right img{
+                width: 400px;
+                height: auto;
+                position: relative;
+                user-select: none;
+                animation: rotate 10s linear infinite;
+            }
+
+            @keyframes rotate{
+                0%{
+                    transform: rotate(0deg);
+                }
+                100%{
+                    transform: rotate(360deg);
+                }
+            }
+
+        header {
+            /*background-color: #ff6f61;*/
+            padding: 20px;
+            text-align: center;
+            color: #ff6f61;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2em;
+            font-weight: 600;
+        }
+
+        main {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .service-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin: 15px;
+            padding: 20px;
+            width: 300px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+
+        .service-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: rgb(255, 143, 69);
+        }
+
+        .service-card p {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .service-card ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .service-card ul li {
+            margin-bottom: 5px;
+            font-size: 1em;
+            color: #555;
+        }
+
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .service-card {
+                width: 90%;
+                margin: 15px auto;
+            }
+            header h1{
+                font-size: 1.8em;
+            }
+        }
+
+        @media (max-width: 480px) {
+          .service-card ul li{
+             font-size: 0.9em;
+          }
+          .service-card p{
+            font-size: 1em;
+          }
+        }
+    </style>
+</head>
+<body>
+
+        <section class="menu">
+            <div class="nav">
+                <div class="logo"> <h1> Food </h1></div>
+                    <ul>
+                        <li> <a href="home.html"> Home </a></li>
+                        <li> <a href="menu.html"> Menu </a></li>
+                        <li> <a href="service.html"> Service </a></li>
+                        <li> <a href="about.html"> About </a> </li>
+                        <li> <a href="gallery.html"> Gallery </a></li>
+                    </ul>
+                <div>
+                    <a href="login.html"> <input class="signin" type="submit" value="Log In" name="signin"> </a>
+                    <a href="sign up,in.html"> <input class="signup" type="submit" value="Sign Up"name="signup"> </a>
+                </div>
+            </div>
+        </section>
+
+    <header>
+        <h1>Our Services</h1>
+    </header>
+    <main>
+        <p>Explore the range of services we offer to help you achieve your goals.</p>
+        <section class="service-section">
+            <div class="service-card">
+                <h3> Home Delivery</h3>
+                <p>Home Delivery is a food ordering service where customers can order meals online from a restaurant <br>
+                 or cloud kitchen, and have the food delivered directly to their home, office, or chosen address.</p>
+            </div>
+            <div class="service-card">
+                <h3>Takeaway</h3>
+                <p>akeaway, also known as Pickup, is a service where customers place their food orders online or <br> 
+                through an app, and then go to the restaurant or food outlet to collect the meal themselves.</p>
+            </div>
+            <div class="service-card">
+                <h3>Customer Support</h3>
+                <p>Customer Support is a vital service that helps users resolve issues and get assistance before, during, or <br> 
+                after placing an order on a food ordering website or app.</p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 Our Services. All rights reserved.</p>
+    </footer>
+</body>
+</html>

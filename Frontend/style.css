@@ -1,0 +1,140 @@
+/* NAVBAR */
+.nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 8%;
+    background:rgba(255,255,255,0.9);
+    backdrop-filter: blur(10px);
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    position:sticky;
+    top:0;
+    z-index:1000;
+    transition:0.3s;
+}
+
+/* LOGO */
+.logo{
+    font-size:32px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.logo span{
+    color:#e74c3c;
+}
+
+/* MENU */
+.nav ul{
+    display:flex;
+    list-style:none;
+    gap:28px;
+    align-items:center;
+}
+
+.nav ul li{
+    position:relative;
+}
+
+.nav ul li a{
+    text-decoration:none;
+    color:#333;
+    font-size:16px;
+    font-weight:600;
+    padding:6px 0;
+    transition:0.3s;
+}
+
+/* HOVER ANIMATION LINE */
+.nav ul li a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    width:0%;
+    height:2px;
+    background:#e74c3c;
+    transition:0.3s;
+}
+
+.nav ul li a:hover{
+    color:#e74c3c;
+}
+
+.nav ul li a:hover::after{
+    width:100%;
+}
+
+/* ACTIVE LINK */
+.nav ul li a.active{
+    color:#e74c3c;
+}
+
+.nav ul li a.active::after{
+    width:100%;
+}
+
+/* BUTTON GROUP */
+.nav-btns{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+/* MAIN BUTTON */
+.btn{
+    padding:10px 20px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(135deg,#e74c3c,#ff6b6b);
+    color:white;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(231,76,60,0.3);
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(231,76,60,0.4);
+}
+
+/* ADMIN BUTTON */
+.admin-btn{
+    padding:10px 20px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(135deg,#2c3e50,#34495e);
+    color:white;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(44,62,80,0.3);
+}
+
+.admin-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(44,62,80,0.4);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .nav{
+        flex-direction:column;
+        gap:12px;
+        padding:15px;
+    }
+
+    .nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:15px;
+    }
+
+    .nav-btns{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+}

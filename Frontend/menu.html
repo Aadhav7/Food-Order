@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BITE GO Menu</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#fff8f3;
+color:#2b2b2b;
+}
+
+*{
+box-sizing:border-box;
+}
+
+/* NAVBAR */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px 6%;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+position:sticky;
+top:0;
+z-index:10;
+}
+
+nav h2{
+color:#ff511c;
+margin:0;
+font-size:28px;
+}
+
+nav a{
+text-decoration:none;
+margin:0 10px;
+color:#333;
+font-weight:bold;
+transition:.3s;
+}
+
+nav a:hover{
+color:#ff511c;
+}
+
+/* HEADER */
+header{
+background:
+linear-gradient(90deg,rgba(30,18,10,.72),rgba(255,81,28,.72)),
+url("photo/banner-3.jpg") center/cover;
+color:white;
+padding:58px 20px;
+text-align:center;
+font-size:34px;
+font-weight:bold;
+letter-spacing:.5px;
+text-shadow:0 4px 18px rgba(0,0,0,.35);
+}
+
+/* TABS */
+.tabs{
+display:flex;
+justify-content:center;
+gap:10px;
+margin:24px auto 10px;
+flex-wrap:wrap;
+padding:0 15px;
+}
+
+.tabs button{
+padding:10px 18px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+background:white;
+font-weight:bold;
+transition:0.3s;
+box-shadow:0 3px 12px rgba(0,0,0,.08);
+}
+
+.tabs button.active{
+background:#ff511c;
+color:white;
+}
+
+.tabs button:hover{
+transform:translateY(-2px);
+}
+
+/* MENU GRID */
+.menu{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:24px;
+padding:28px 6%;
+}
+
+/* CARD */
+.card{
+background:white;
+border-radius:16px;
+overflow:hidden;
+box-shadow:0 8px 24px rgba(0,0,0,0.09);
+transition:0.3s;
+position:relative;
+border:1px solid rgba(255,81,28,.08);
+}
+
+.card:hover{
+transform:translateY(-7px);
+box-shadow:0 18px 36px rgba(0,0,0,0.13);
+}
+
+.card img{
+width:100%;
+height:175px;
+object-fit:cover;
+background:#f3e5db;
+}
+
+.card-body{
+padding:16px 16px 14px;
+min-height:94px;
+}
+
+.card-body h4{
+font-size:18px;
+margin:0 0 10px;
+line-height:1.3;
+}
+
+.price{
+color:#fa541d;
+font-weight:bold;
+font-size:18px;
+margin:0;
+}
+
+button.order{
+width:100%;
+padding:12px;
+border:none;
+background:linear-gradient(90deg,#ff6b3d,#ff511c);
+color:white;
+cursor:pointer;
+font-weight:bold;
+font-size:15px;
+transition:.3s;
+}
+
+button.order:hover{
+background:#222;
+}
+
+/* BADGE */
+.badge{
+position:absolute;
+top:8px;
+left:8px;
+background:#ff511c;
+color:white;
+padding:5px 10px;
+font-size:11px;
+border-radius:12px;
+font-weight:bold;
+}
+
+/* SPECIAL */
+.special{
+box-shadow:0 0 0 2px rgba(255,81,28,.25),0 15px 30px rgba(255,81,28,.16);
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:12px;
+background:#222;
+color:white;
+margin-top:20px;
+}
+
+/* MODAL */
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.55);
+z-index:20;
+}
+
+.box{
+background:white;
+width:90%;
+max-width:350px;
+margin:15% auto;
+padding:20px;
+border-radius:12px;
+text-align:center;
+box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+
+.close{
+float:right;
+cursor:pointer;
+font-size:18px;
+}
+
+@media(max-width:760px){
+nav{
+flex-direction:column;
+gap:12px;
+}
+
+nav div{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:8px;
+}
+
+header{
+font-size:25px;
+padding:42px 16px;
+}
+
+.menu{
+grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:16px;
+padding:22px 5%;
+}
+
+.card img{
+height:145px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+<h2>🍔 BITE GO</h2>
+<div>
+<a href="home.html">Home</a>
+<a href="menu.html">Menu</a>
+<a href="service.html">Service</a>
+<a href="about.html">About</a>
+<a href="gallery.html">Gallery</a>
+</div>
+</nav>
+
+<header>
+🔥 ORDER YOUR FAVORITE FOOD - FAST & FRESH
+</header>
+
+<!-- TABS -->
+<div class="tabs">
+<button class="active" onclick="show('all',this)">All</button>
+<button onclick="show('fastfood',this)">Fast Food</button>
+<button onclick="show('drinks',this)">Drinks</button>
+<button onclick="show('bakery',this)">Bakery</button>
+<button onclick="show('cafe',this)">Cafe</button>
+<button onclick="show('special',this)">Special</button>
+</div>
+
+<!-- MENU -->
+<div class="menu" id="menu"></div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="box">
+<span class="close" onclick="closeModal()">❌</span>
+<h3>Order Placed 🎉</h3>
+<p id="itemName"></p>
+<button onclick="closeModal()">OK</button>
+</div>
+</div>
+
+<footer>
+© 2026 BITE GO | All Rights Reserved
+</footer>
+
+<script>
+
+const data = {
+
+fastfood: [
+{name:"Burger",price:1200,img:"https://picsum.photos/200?random=11"},
+{name:"Pizza",price:2200,img:"https://picsum.photos/200?random=12"},
+{name:"Chicken Wrap",price:900,img:"https://picsum.photos/200?random=13"},
+{name:"Hot Dog",price:700,img:"https://picsum.photos/200?random=14"},
+{name:"French Fries",price:500,img:"https://picsum.photos/200?random=15"},
+{name:"Fried Chicken",price:1500,img:"https://picsum.photos/200?random=16"},
+{name:"Cheese Burger",price:1300,img:"https://picsum.photos/200?random=17"},
+{name:"Veg Burger",price:800,img:"https://picsum.photos/200?random=18"},
+{name:"Chicken Nuggets",price:1000,img:"https://picsum.photos/200?random=19"},
+{name:"Sub Sandwich",price:1100,img:"https://picsum.photos/200?random=20"},
+{name:"Tacos",price:1400,img:"https://picsum.photos/200?random=21"},
+{name:"Shawarma",price:1200,img:"https://picsum.photos/200?random=22"},
+{name:"Zinger Burger",price:1600,img:"https://picsum.photos/200?random=23"},
+{name:"Chicken Pizza",price:2400,img:"https://picsum.photos/200?random=24"},
+{name:"Veg Pizza",price:2000,img:"https://picsum.photos/200?random=25"},
+{name:"Garlic Bread",price:600,img:"https://picsum.photos/200?random=26"},
+{name:"Paneer Wrap",price:950,img:"https://picsum.photos/200?random=27"},
+{name:"Chili Fries",price:800,img:"https://picsum.photos/200?random=28"},
+{name:"Mini Burger Combo",price:1800,img:"https://picsum.photos/200?random=29"},
+{name:"Chicken Roll",price:1000,img:"https://picsum.photos/200?random=30"}
+],
+
+drinks: [
+{name:"Coke",price:300,img:"https://picsum.photos/200?random=31"},
+{name:"Pepsi",price:300,img:"https://picsum.photos/200?random=32"},
+{name:"Sprite",price:300,img:"https://picsum.photos/200?random=33"},
+{name:"Fanta",price:300,img:"https://picsum.photos/200?random=34"},
+{name:"Mango Juice",price:500,img:"https://picsum.photos/200?random=35"},
+{name:"Orange Juice",price:500,img:"https://picsum.photos/200?random=36"},
+{name:"Apple Juice",price:600,img:"https://picsum.photos/200?random=37"},
+{name:"Lemon Juice",price:250,img:"https://picsum.photos/200?random=38"},
+{name:"Iced Tea",price:450,img:"https://picsum.photos/200?random=39"},
+{name:"Coffee Cold",price:400,img:"https://picsum.photos/200?random=40"},
+{name:"Milkshake Chocolate",price:700,img:"https://picsum.photos/200?random=41"},
+{name:"Milkshake Vanilla",price:700,img:"https://picsum.photos/200?random=42"},
+{name:"Strawberry Shake",price:750,img:"https://picsum.photos/200?random=43"},
+{name:"Energy Drink",price:900,img:"https://picsum.photos/200?random=44"},
+{name:"Water Bottle",price:100,img:"https://picsum.photos/200?random=45"},
+{name:"Sparkling Water",price:350,img:"https://picsum.photos/200?random=46"},
+{name:"Mojito",price:800,img:"https://picsum.photos/200?random=47"},
+{name:"Cold Coffee",price:650,img:"https://picsum.photos/200?random=48"},
+{name:"Badam Milk",price:600,img:"https://picsum.photos/200?random=49"},
+{name:"Buttermilk",price:300,img:"https://picsum.photos/200?random=50"}
+],
+
+bakery: [
+{name:"Chocolate Cake",price:1800,img:"https://picsum.photos/200?random=51"},
+{name:"Vanilla Cake",price:1600,img:"https://picsum.photos/200?random=52"},
+{name:"Strawberry Cake",price:1700,img:"https://picsum.photos/200?random=53"},
+{name:"Black Forest",price:2000,img:"https://picsum.photos/200?random=54"},
+{name:"Donut",price:400,img:"https://picsum.photos/200?random=55"},
+{name:"Glazed Donut",price:450,img:"https://picsum.photos/200?random=56"},
+{name:"Cupcake",price:300,img:"https://picsum.photos/200?random=57"},
+{name:"Blueberry Muffin",price:500,img:"https://picsum.photos/200?random=58"},
+{name:"Croissant",price:600,img:"https://picsum.photos/200?random=59"},
+{name:"Chocolate Muffin",price:550,img:"https://picsum.photos/200?random=60"},
+{name:"Cheese Pastry",price:700,img:"https://picsum.photos/200?random=61"},
+{name:"Apple Pie",price:900,img:"https://picsum.photos/200?random=62"},
+{name:"Bread Loaf",price:350,img:"https://picsum.photos/200?random=63"},
+{name:"Brownie",price:650,img:"https://picsum.photos/200?random=64"},
+{name:"Swiss Roll",price:800,img:"https://picsum.photos/200?random=65"},
+{name:"Cream Bun",price:250,img:"https://picsum.photos/200?random=66"},
+{name:"Fruit Tart",price:950,img:"https://picsum.photos/200?random=67"},
+{name:"Cheesecake",price:1200,img:"https://picsum.photos/200?random=68"},
+{name:"Biscuit Pack",price:200,img:"https://picsum.photos/200?random=69"},
+{name:"Rusk",price:150,img:"https://picsum.photos/200?random=70"}
+],
+
+cafe: [
+{name:"Cappuccino",price:500,img:"https://picsum.photos/200?random=71"},
+{name:"Espresso",price:400,img:"https://picsum.photos/200?random=72"},
+{name:"Latte",price:550,img:"https://picsum.photos/200?random=73"},
+{name:"Americano",price:450,img:"https://picsum.photos/200?random=74"},
+{name:"Mocha",price:600,img:"https://picsum.photos/200?random=75"},
+{name:"Cold Brew",price:650,img:"https://picsum.photos/200?random=76"},
+{name:"Iced Latte",price:700,img:"https://picsum.photos/200?random=77"},
+{name:"Tea",price:200,img:"https://picsum.photos/200?random=78"},
+{name:"Green Tea",price:250,img:"https://picsum.photos/200?random=79"},
+{name:"Herbal Tea",price:300,img:"https://picsum.photos/200?random=80"},
+{name:"Sandwich",price:700,img:"https://picsum.photos/200?random=81"},
+{name:"Club Sandwich",price:900,img:"https://picsum.photos/200?random=82"},
+{name:"Grilled Cheese",price:800,img:"https://picsum.photos/200?random=83"},
+{name:"Pasta White Sauce",price:1200,img:"https://picsum.photos/200?random=84"},
+{name:"Pasta Red Sauce",price:1150,img:"https://picsum.photos/200?random=85"},
+{name:"French Toast",price:600,img:"https://picsum.photos/200?random=86"},
+{name:"Pancake",price:750,img:"https://picsum.photos/200?random=87"},
+{name:"Waffles",price:900,img:"https://picsum.photos/200?random=88"},
+{name:"Bagel",price:500,img:"https://picsum.photos/200?random=89"},
+{name:"Omelette",price:550,img:"https://picsum.photos/200?random=90"}
+],
+
+special: [
+{name:"Chef Special Biryani",price:1500,img:"https://picsum.photos/200?random=91"},
+{name:"Grilled Chicken Platter",price:1800,img:"https://picsum.photos/200?random=92"},
+{name:"Seafood Rice",price:2200,img:"https://picsum.photos/200?random=93"},
+{name:"BBQ Platter",price:2500,img:"https://picsum.photos/200?random=94"},
+{name:"Royal Thali",price:2000,img:"https://picsum.photos/200?random=95"},
+{name:"Mutton Curry Set",price:2100,img:"https://picsum.photos/200?random=96"},
+{name:"Dragon Chicken",price:1900,img:"https://picsum.photos/200?random=97"},
+{name:"Butter Chicken Combo",price:2300,img:"https://picsum.photos/200?random=98"},
+{name:"Nasi Goreng",price:1700,img:"https://picsum.photos/200?random=99"},
+{name:"Korean Fried Chicken",price:2400,img:"https://picsum.photos/200?random=100"},
+{name:"Sushi Platter",price:3000,img:"https://picsum.photos/200?random=101"},
+{name:"Tandoori Set",price:2600,img:"https://picsum.photos/200?random=102"},
+{name:"Lamb Steak",price:2800,img:"https://picsum.photos/200?random=103"},
+{name:"Seafood Platter",price:3200,img:"https://picsum.photos/200?random=104"},
+{name:"Veg Feast Plate",price:1500,img:"https://picsum.photos/200?random=105"},
+{name:"Spicy Rice Bowl",price:1400,img:"https://picsum.photos/200?random=106"},
+{name:"Cheese Pasta Special",price:1600,img:"https://picsum.photos/200?random=107"},
+{name:"Hot Pot Meal",price:2700,img:"https://picsum.photos/200?random=108"},
+{name:"BBQ Wings Combo",price:1800,img:"https://picsum.photos/200?random=109"},
+{name:"Chef Surprise Box",price:3500,img:"https://picsum.photos/200?random=110"}
+]
+
+
+};
+
+const foodImages = [
+"photo/23b94c5699b7b6487ff13c91b5e04e83.jpg",
+"photo/pizza-boom-jamon.jpg",
+"photo/637006193676361092I4ZOPv.jpg",
+"photo/360_F_361869194_7JGmIOSj2iUNi0AYoVhVyhKvaN6PkOah.jpg",
+"photo/360_F_1129325148_hkRcTRcqCAnCKxG308KiolHCQMi1mBcm.jpg",
+"photo/352faeb5-95f6-41e6-af4c-24ac02b46511-fried-chicken.jpg",
+"photo/bruger.png",
+"photo/23b94c5699b7b6487ff13c91b5e04e83-removebg-preview.png",
+"photo/food-pizza-wallpaper-preview.jpg",
+"photo/Carbonara-arancini-514baed.jpg",
+"photo/Kabsa.jpg",
+"photo/Malabar_Biriyani.jpg",
+"photo/Malabar-Parota.jpg",
+"photo/Masala-Dosa-1024x538.jpg",
+"photo/Paav-Bhaji-1024x538.jpg",
+"photo/ai-generated-south-indian-food-idli-sambar-with-coconut-chutney-photo.jpg",
+"photo/Vegetarian-Penne-Arrabiata-Pasta.jpg",
+"photo/Salad_platter.jpg",
+"photo/5887501-d1380073edaa4bb9b42e22efcb35c54c.jpg",
+"photo/pancakes-2291908_640.jpg",
+"photo/Carrot-Cake-Muffins-hero-107-ab28ca5d24284117b9cf9bf2d1a93a0b.jpg",
+"photo/chocolate-cream-desserts-mandarin-cherry-jelly-wallpaper-preview.jpg",
+"photo/HD-wallpaper-food-dessert-still-life.jpg",
+"photo/k_Photo_Recipe Ramp Up_2021-12-Macarons_macarons-1.jfif",
+"photo/RFO-1400x919-classic-chocolate-mousse-69ef9c9c-5bfb-4750-80e1-31aafbd80821-0-1400x919.jpg",
+"photo/340725_sld.jpg",
+"photo/140286_HomemadeDogFood_DDMFS_Beauty_011-c71737ec9ea144b19a2a308e6dc1c90a.jpg",
+"photo/traditional-indian-thali-meal-served-on-banana-leaf-with-rice-curry-and-shrimp-photo.jpg",
+"photo/pngtree-3d-plate-of-biryani-with-chicken-drumsticks-on-transparent-background-png-image_14567192.png",
+"photo/pngtree-cheesy-pizza-slice-being-lifted-from-freshly-baked-pie-showcasing-gooey-image_17203271.jpg",
+"photo/depositphotos_549540848-stock-photo-puttu-raw-rice-puttu-arisi.jpg",
+"photo/potato-chips-in-a-bowl-01-3d-model-max-obj-fbx.jpg"
+];
+
+Object.values(data).flat().forEach((item,index)=>{
+item.img = foodImages[index % foodImages.length];
+});
+
+const todaySpecial = ["Chef Special Biryani","Royal Thali","Malabar Parota"];
+
+function show(type,btn){
+
+document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+
+let list = type==="all"
+? Object.values(data).flat()
+: data[type];
+
+let menu = document.getElementById("menu");
+menu.innerHTML="";
+
+list.forEach(item=>{
+
+let isSpecial = todaySpecial.includes(item.name);
+
+let div = document.createElement("div");
+div.className = "card" + (isSpecial ? " special" : "");
+
+div.innerHTML = `
+${isSpecial ? '<div class="badge">🔥 Today Special</div>' : ''}
+<img src="${item.img}" alt="${item.name}" loading="lazy">
+<div class="card-body">
+<h4>${item.name}</h4>
+<p class="price">RS ${item.price}</p>
+</div>
+<button class="order" onclick="order('${item.name}')">Order</button>
+`;
+
+menu.appendChild(div);
+});
+}
+
+function order(name){
+document.getElementById("modal").style.display="block";
+document.getElementById("itemName").innerText = name + " added to cart";
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+/* default load */
+show("all",document.querySelector(".tabs button"));
+
+</script>
+
+</body>
+</html>

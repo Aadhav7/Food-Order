@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BITE GO - About Us</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#fcdae5,#eecdbc);
+color:#333;
+}
+
+/* NAVBAR */
+.nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 8%;
+background:#f2ecee;
+position:sticky;
+top:0;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+z-index:1000;
+}
+
+.logo{
+font-size:30px;
+font-weight:bold;
+}
+
+.logo b{
+color:#ff511c;
+}
+
+.nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+.nav a{
+text-decoration:none;
+color:#333;
+font-weight:bold;
+transition:0.3s;
+}
+
+.nav a:hover{
+color:#ff511c;
+}
+
+.active{
+color:#ff511c;
+}
+
+.btn{
+padding:10px 18px;
+border:none;
+border-radius:25px;
+background:#ff511c;
+color:#fff;
+cursor:pointer;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#e64a19;
+transform:translateY(-2px);
+}
+
+/* HERO */
+.hero{
+display:flex;
+flex-wrap:wrap;
+align-items:center;
+justify-content:space-between;
+padding:70px 8%;
+}
+
+.hero .text{
+max-width:550px;
+}
+
+.hero h1{
+font-size:52px;
+margin-bottom:20px;
+color:#ff511c;
+}
+
+.hero p{
+line-height:1.8;
+margin-bottom:25px;
+color:#555;
+}
+
+.hero img{
+width:420px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* SECTIONS */
+section{
+padding:60px 8%;
+}
+
+h2{
+text-align:center;
+color:#ff511c;
+margin-bottom:30px;
+font-size:32px;
+}
+
+/* CARDS */
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.9);
+padding:25px;
+border-radius:15px;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+transition:0.3s;
+text-align:center;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 12px 25px rgba(0,0,0,0.15);
+}
+
+/* STATS */
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:20px;
+text-align:center;
+}
+
+.stat{
+background:linear-gradient(90deg,#ff511c,#ff784e);
+color:#fff;
+padding:30px;
+border-radius:12px;
+}
+
+/* TEAM */
+.team img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:12px;
+}
+
+/* TESTIMONIAL */
+.testimonial{
+background:#fff;
+padding:20px;
+border-left:5px solid #ff511c;
+border-radius:10px;
+font-style:italic;
+}
+
+/* FOOTER */
+footer{
+background:#222;
+color:#fff;
+text-align:center;
+padding:25px;
+margin-top:20px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+.nav{
+flex-direction:column;
+gap:15px;
+}
+
+.hero{
+flex-direction:column;
+text-align:center;
+}
+
+.hero img{
+width:100%;
+max-width:320px;
+}
+
+.hero h1{
+font-size:40px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<div class="nav">
+
+<div class="logo">BI<b>TE</b> GO</div>
+
+<ul>
+<li><a href="home.html">Home</a></li>
+<li><a href="menu.html">Menu</a></li>
+<li><a href="service.html">Service</a></li>
+<li><a class="active" href="about.html">About</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+</ul>
+
+<a href="login.html">
+<button class="btn">Login</button>
+</a>
+
+</div>
+
+<!-- HERO -->
+<div class="hero">
+
+<div class="text">
+<h1>About BITE GO</h1>
+<p>
+BITE GO is your trusted food delivery platform bringing fresh meals from top restaurants directly to your doorstep with speed, quality, and care.
+</p>
+
+<button class="btn">Order Now</button>
+</div>
+
+<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800">
+
+</div>
+
+<!-- WHO WE ARE -->
+<section>
+<h2>Who We Are</h2>
+<div class="card">
+Founded in 2022, BITE GO connects customers with top restaurants. Our goal is fast delivery, fresh food, and customer satisfaction.
+</div>
+</section>
+
+<!-- MISSION -->
+<section>
+<h2>Mission & Vision</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Mission</h3>
+<p>Deliver tasty food quickly with best quality service.</p>
+</div>
+
+<div class="card">
+<h3>Vision</h3>
+<p>Become the No.1 food delivery platform in Sri Lanka.</p>
+</div>
+
+<div class="card">
+<h3>Values</h3>
+<p>Quality, Trust, Speed, Innovation & Care.</p>
+</div>
+
+</div>
+</section>
+
+<!-- STATS -->
+<section>
+<h2>Our Achievements</h2>
+
+<div class="stats">
+
+<div class="stat">
+<h1>10K+</h1>
+<p>Customers</p>
+</div>
+
+<div class="stat">
+<h1>250+</h1>
+<p>Restaurants</p>
+</div>
+
+<div class="stat">
+<h1>50K+</h1>
+<p>Orders</p>
+</div>
+
+<div class="stat">
+<h1>4.9★</h1>
+<p>Rating</p>
+</div>
+
+</div>
+</section>
+
+<!-- TEAM -->
+<section>
+<h2>Our Team</h2>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://picsum.photos/300/220?1">
+<h3>John</h3>
+<p>CEO</p>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/300/220?2">
+<h3>Sarah</h3>
+<p>Manager</p>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/300/220?3">
+<h3>David</h3>
+<p>Chef Partner</p>
+</div>
+
+</div>
+</section>
+
+<!-- REVIEWS -->
+<section>
+<h2>Customer Reviews</h2>
+
+<div class="cards">
+
+<div class="testimonial">⭐⭐⭐⭐⭐ Excellent service and tasty food!</div>
+<div class="testimonial">⭐⭐⭐⭐⭐ Fast delivery and good support!</div>
+<div class="testimonial">⭐⭐⭐⭐⭐ Best food app experience ever!</div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+© 2026 BITE GO | All Rights Reserved
+</footer>
+
+</body>
+</html>

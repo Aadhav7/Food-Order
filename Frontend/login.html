@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Login | Food.io</title>
+
+<script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:
+    linear-gradient(135deg, rgba(255,80,30,0.85), rgba(255,180,120,0.85)),
+    url('d8d1f89a1dda4422b078da852211e942.jpg');
+  background-size:cover;
+  background-position:center;
+}
+
+/* Card */
+.form-box{
+  width:100%;
+  max-width:420px;
+  padding:40px;
+  border-radius:18px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(18px);
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+  color:#fff;
+  animation:fade 0.5s ease;
+}
+
+@keyframes fade{
+  from{transform:translateY(20px);opacity:0;}
+  to{transform:translateY(0);opacity:1;}
+}
+
+h1{
+  text-align:center;
+  margin-bottom:25px;
+}
+
+/* close */
+.close-btn{
+  position:absolute;
+  top:15px;
+  right:18px;
+  font-size:22px;
+  color:#fff;
+  text-decoration:none;
+  opacity:0.8;
+}
+.close-btn:hover{opacity:1}
+
+/* INPUT GROUP */
+.input-group{
+  position:relative;
+  margin-bottom:20px;
+}
+
+.input-group input{
+  width:100%;
+  padding:14px 12px;
+  border:none;
+  border-radius:10px;
+  outline:none;
+  font-size:15px;
+  background:rgba(255,255,255,0.85);
+}
+
+/* floating label */
+.input-group label{
+  position:absolute;
+  left:12px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#777;
+  font-size:14px;
+  pointer-events:none;
+  transition:0.3s;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label{
+  top:-10px;
+  left:8px;
+  font-size:12px;
+  color:#fff;
+}
+
+/* icon */
+.icon{
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  cursor:pointer;
+  color:#666;
+}
+
+/* button */
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(135deg,#ff5a1f,#ff9a5a);
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.03);
+}
+
+/* signup text */
+p{
+  text-align:center;
+  margin-top:15px;
+  font-size:13px;
+}
+
+p a{
+  color:#fff;
+  font-weight:600;
+  text-decoration:underline;
+}
+
+/* toast */
+.toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#111;
+  color:#fff;
+  padding:12px 18px;
+  border-radius:8px;
+  opacity:0;
+  transition:0.4s;
+}
+.toast.show{
+  opacity:1;
+  bottom:40px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-box">
+  <a href="home.html" class="close-btn">×</a>
+
+  <h1>Login</h1>
+
+  <form id="loginForm">
+
+    <div class="input-group">
+      <input type="email" id="email" placeholder=" " required>
+      <label>Email Address</label>
+      <box-icon name="mail" class="icon"></box-icon>
+    </div>
+
+    <div class="input-group">
+      <input type="password" id="password" placeholder=" " required>
+      <label>Password</label>
+      <box-icon id="toggle" class="icon" name="show"></box-icon>
+    </div>
+
+    <button type="submit">Login</button>
+
+    <p>Don't have an account? <a href="sign up,in.html">Sign Up</a></p>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const toggle = document.getElementById("toggle");
+const pass = document.getElementById("password");
+const toast = document.getElementById("toast");
+
+toggle.addEventListener("click",()=>{
+  pass.type = pass.type === "password" ? "text" : "password";
+  toggle.setAttribute("name", pass.type === "text" ? "hide" : "show");
+});
+
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add("show");
+  setTimeout(()=>toast.classList.remove("show"),2000);
+}
+
+document.getElementById("loginForm").addEventListener("submit", async (e)=>{
+  e.preventDefault();
+
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  if(!email || !password){
+    showToast("Please fill all fields");
+    return;
+  }
+
+  try{
+    const res = await fetch("http://localhost:3000/auth/login",{
+      method:"POST",
+      headers:{ "Content-Type":"application/json" },
+      body:JSON.stringify({email,password})
+    });
+
+    const data = await res.json();
+
+    if(res.ok){
+      showToast("Login successful 🚀");
+      setTimeout(()=>window.location.href="menu.html",1200);
+    }else{
+      showToast(data.message || "Login failed");
+    }
+
+  }catch(err){
+    showToast("Server error");
+  }
+});
+</script>
+
+</body>
+</html>

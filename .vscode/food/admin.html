@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin | Food IO</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #ffeae0;
+      color: #222;
+      min-height: 100vh;
+    }
+
+    .admin-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding: 14px 18px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .brand h1 {
+      font-size: 24px;
+      color: #ff511c;
+    }
+
+    .brand p {
+      color: #666;
+      font-size: 14px;
+      margin-top: 3px;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-actions a,
+    button {
+      border: none;
+      border-radius: 6px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .nav-actions a {
+      color: #ff511c;
+      background: #fff3ee;
+    }
+
+    .primary-btn,
+    button {
+      background: #ff511c;
+      color: #fff;
+    }
+
+    .secondary-btn {
+      background: #f1f1f1;
+      color: #333;
+    }
+
+    .danger-btn {
+      background: #d93f2f;
+      color: #fff;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: #fff;
+      color: #333;
+      border: 1px solid #ffd0bf;
+    }
+
+    .tab-btn.active {
+      background: #ff511c;
+      color: #fff;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .box {
+      background: #fff;
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .box h2 {
+      color: #ff511c;
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 82px;
+    }
+
+    .check-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin: 14px 0;
+      font-weight: 700;
+    }
+
+    .check-row input {
+      width: auto;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .message {
+      margin-bottom: 14px;
+      min-height: 20px;
+      color: #257a3e;
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    th,
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+      vertical-align: middle;
+      font-size: 14px;
+    }
+
+    th {
+      color: #555;
+      background: #fff8f5;
+      font-size: 13px;
+    }
+
+    td img {
+      width: 54px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #eee;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-select {
+      min-width: 130px;
+    }
+
+    @media (max-width: 860px) {
+      .admin-shell {
+        padding: 14px;
+      }
+
+      .topbar,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-actions,
+      .tabs,
+      .form-actions {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="admin-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Food IO Admin</h1>
+        <p>Manage menu items and customer orders.</p>
+      </div>
+      <div class="nav-actions">
+        <a href="home.html">Home</a>
+        <a href="menu.html">Menu</a>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" type="button" data-tab="menuPanel">Menu Items</button>
+      <button class="tab-btn" type="button" data-tab="ordersPanel">Orders</button>
+    </div>
+
+    <section id="menuPanel" class="panel active">
+      <div class="grid">
+        <form id="menuForm" class="box">
+          <h2 id="menuFormTitle">Add Menu Item</h2>
+          <input type="hidden" id="menuId" />
+
+          <label for="name">Item Name</label>
+          <input id="name" required />
+
+          <label for="price">Price</label>
+          <input id="price" type="number" min="0" step="1" required />
+
+          <label class="check-row" for="available">
+            <input id="available" type="checkbox" checked />
+            Available
+          </label>
+
+          <div class="form-actions">
+            <button class="primary-btn" type="submit">Save</button>
+            <button class="secondary-btn" id="resetMenuForm" type="button">Clear</button>
+          </div>
+        </form>
+
+        <div class="box">
+          <h2>Menu List</h2>
+          <p id="menuMessage" class="message"></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Price</th>
+                  <th>Available</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="menuTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ordersPanel" class="panel">
+      <div class="box">
+        <h2>Order List</h2>
+        <p id="orderMessage" class="message"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Address</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="orderTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = 'http://localhost:3000';
+    const menuForm = document.getElementById('menuForm');
+    const menuTable = document.getElementById('menuTable');
+    const orderTable = document.getElementById('orderTable');
+    const menuMessage = document.getElementById('menuMessage');
+    const orderMessage = document.getElementById('orderMessage');
+    let menuItems = [];
+    let orders = [];
+
+    document.querySelectorAll('.tab-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((tab) => tab.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach((panel) => panel.classList.remove('active'));
+        button.classList.add('active');
+        document.getElementById(button.dataset.tab).classList.add('active');
+      });
+    });
+
+    async function request(path, options = {}) {
+      const response = await fetch(`${API_BASE}${path}`, {
+        headers: { 'Content-Type': 'application/json' },
+        ...options,
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.message || 'Request failed.');
+      }
+      return data;
+    }
+
+    function showMessage(element, text) {
+      element.textContent = text;
+      window.setTimeout(() => {
+        element.textContent = '';
+      }, 2500);
+    }
+
+    function resetMenuForm() {
+      menuForm.reset();
+      document.getElementById('menuId').value = '';
+      document.getElementById('available').checked = true;
+      document.getElementById('menuFormTitle').textContent = 'Add Menu Item';
+    }
+
+    function renderMenu() {
+      menuTable.innerHTML = menuItems.map((item) => `
+        <tr>
+          <td>${item.name}</td>
+          <td>RS.${item.price}</td>
+          <td>${item.available ? 'Yes' : 'No'}</td>
+          <td>
+            <div class="row-actions">
+              <button class="secondary-btn" type="button" onclick="editMenuItem('${item._id}')">Edit</button>
+              <button class="danger-btn" type="button" onclick="deleteMenuItem('${item._id}')">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderOrders() {
+      orderTable.innerHTML = orders.map((order) => `
+        <tr>
+          <td>${order.itemName}</td>
+          <td>${order.quantity}</td>
+          <td>RS.${order.price * order.quantity}</td>
+          <td>${order.payment}</td>
+          <td>${order.address}</td>
+          <td>
+            <select class="status-select" onchange="updateOrderStatus('${order._id}', this.value)">
+              ${['Pending', 'Preparing', 'Completed', 'Cancelled'].map((status) => `
+                <option value="${status}" ${order.status === status ? 'selected' : ''}>${status}</option>
+              `).join('')}
+            </select>
+          </td>
+          <td>
+            <button class="danger-btn" type="button" onclick="deleteOrder('${order._id}')">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function loadMenu() {
+      menuItems = await request('/api/menu');
+      renderMenu();
+    }
+
+    async function loadOrders() {
+      orders = await request('/api/orders');
+      renderOrders();
+    }
+
+    window.editMenuItem = (id) => {
+      const item = menuItems.find((menuItem) => menuItem._id === id);
+      if (!item) return;
+      document.getElementById('menuId').value = item._id;
+      document.getElementById('name').value = item.name;
+      document.getElementById('price').value = item.price;
+      document.getElementById('available').checked = item.available;
+      document.getElementById('menuFormTitle').textContent = 'Edit Menu Item';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.deleteMenuItem = async (id) => {
+      if (!confirm('Delete this menu item?')) return;
+      await request(`/api/menu/${id}`, { method: 'DELETE' });
+      showMessage(menuMessage, 'Menu item deleted.');
+      await loadMenu();
+    };
+
+    window.updateOrderStatus = async (id, status) => {
+      const order = orders.find((item) => item._id === id);
+      if (!order) return;
+      await request(`/api/orders/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify({ ...order, status }),
+      });
+      showMessage(orderMessage, 'Order updated.');
+      await loadOrders();
+    };
+
+    window.deleteOrder = async (id) => {
+      if (!confirm('Delete this order?')) return;
+      await request(`/api/orders/${id}`, { method: 'DELETE' });
+      showMessage(orderMessage, 'Order deleted.');
+      await loadOrders();
+    };
+
+    menuForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const id = document.getElementById('menuId').value;
+      const payload = {
+        name: document.getElementById('name').value.trim(),
+        price: Number(document.getElementById('price').value),
+        available: document.getElementById('available').checked,
+      };
+
+      try {
+        await request(id ? `/api/menu/${id}` : '/api/menu', {
+          method: id ? 'PUT' : 'POST',
+          body: JSON.stringify(payload),
+        });
+
+        showMessage(menuMessage, id ? 'Menu item updated.' : 'Menu item added.');
+        resetMenuForm();
+        await loadMenu();
+      } catch (error) {
+        menuMessage.textContent = error.message;
+      }
+    });
+
+    document.getElementById('resetMenuForm').addEventListener('click', resetMenuForm);
+
+    Promise.all([loadMenu(), loadOrders()]).catch((error) => {
+      menuMessage.textContent = error.message;
+      orderMessage.textContent = error.message;
+    });
+  </script>
+</body>
+</html>

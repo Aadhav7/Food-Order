@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Food Gallery</title>
+  <style>
+    *,::after,::before {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0 100px;
+      background-color: #ffeae0;
+      font-family: sans-serif;
+    }
+
+    /* NAVIGATION BAR */
+    .nav {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 30px 0;
+    }
+
+    .nav .logo h1 {
+      font-weight: 600;
+      font-family: sans-serif;
+      color: #000000;
+    }
+
+    .nav .logo b {
+      color: #ff511c;
+    }
+
+    .nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    .nav ul li {
+      margin-right: 30px;
+    }
+
+    .nav ul li a {
+      text-decoration: none;
+      color: #000000;
+      font-weight: 500;
+      font-family: sans-serif;
+      font-size: 17px;
+    }
+
+    /* Active page underline */
+    .nav ul .active::after {
+      content: '';
+      width: 50%;
+      height: 3px;
+      background-color: #ff511c;
+      display: flex;
+      position: relative;
+      margin-left: 10px;
+    }
+
+    input {
+      padding: 10px 20px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .signin {
+      background: transparent;
+      border: none;
+    }
+
+    .signup {
+      background: #ff511c;
+      color: #ffffff;
+      outline: none;
+      border: none;
+      border-radius: 5px;
+    }
+
+    /* Header */
+    header {
+      background-color: #ff6f61;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      margin-top: 60px;
+      border-radius: 10px;
+      font-family: sans-serif;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+
+    /* Gallery container */
+    .gallery-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 40px 20px;
+    }
+
+    /* Food cards */
+    .food-card {
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      width: 260px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .food-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    .food-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .food-info {
+      padding: 15px;
+      text-align: center;
+    }
+
+    .food-info h3 {
+      margin: 10px 0 5px;
+      font-size: 1.2em;
+      color: #ff6f61;
+    }
+
+    .food-info p {
+      margin: 0;
+      color: #666;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: rgb(0, 0, 0);
+      color: white;
+      margin-top: 40px;
+      border-radius: 0 0 10px 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      body {
+        margin: 0 20px;
+      }
+      .nav ul li {
+        margin-right: 15px;
+      }
+      header h1 {
+        font-size: 2em;
+      }
+      .food-card {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="menu">
+    <div class="nav">
+      <div class="logo">
+        <h1>Food<b>Express</b></h1>
+      </div>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="service.html">Service</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a class="active" href="gallery.html">Gallery</a></li>
+      </ul>
+      <div>
+        <a href="login.html">
+          <input class="signin" type="submit" value="Log In" name="signin" />
+        </a>
+        <a href="sign up,in.html">
+          <input class="signup" type="submit" value="Sign Up" name="signup" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <header>
+    <h1>Delicious Food Gallery</h1>
+  </header>
+
+  <div class="gallery-container">
+    <div class="food-card">
+      <img src="photo/chad-montano-eeqbbemH9-c-unsplash.jpg" alt="Chad Montano" />
+      <div class="food-info">
+        <h3>Chad Montano</h3>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="photo/photo-1551024601-bec78aea704b.jfif" alt="Kobby Mendez" />
+      <div class="food-info">
+        <h3>Kobby Mendez</h3>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="photo/ai-generated-south-indian-food-idli-sambar-with-coconut-chutney-photo.jpg" alt="Rava Idli" />
+      <div class="food-info">
+        <h3>Rava Idli</h3>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="photo/340725_sld.jpg" alt="Tuna Cheek" />
+      <div class="food-info">
+        <h3>Tuna Cheek</h3>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="photo/gallery-img-17.png" alt="Briyani" />
+      <div class="food-info">
+        <h3>Briyani</h3>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="photo/images (2).jfif" alt="Noodles" />
+      <div class="food-info">
+        <h3>Noodles</h3>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="photo/k_Photo_Recipe Ramp Up_2021-12-Macarons_macarons-1.jfif" alt="Classic Macarons" />
+      <div class="food-info">
+        <h3>Classic Macarons</h3>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="photo/140286_HomemadeDogFood_DDMFS_Beauty_011-c71737ec9ea144b19a2a308e6dc1c90a.jpg" alt="Rice" />
+      <div class="food-info">
+        <h3>Rice</h3>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="photo/Masala-Dosa-1024x538.jpg" alt="Dosai" />
+      <div class="food-info">
+        <h3>Dosai</h3>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="photo/5887501-d1380073edaa4bb9b42e22efcb35c54c.jpg" alt="Fried Chicken" />
+      <div class="food-info">
+        <h3>Fried Chicken</h3>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="photo/ajeet-panesar-_Tci2omfmHI-unsplash-scaled.jpg" alt="Egg food" />
+      <div class="food-info">
+        <h3>Egg food</h3>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="photo/images (3).jfif" alt="Dalles" />
+      <div class="food-info">
+        <h3>Dalles</h3>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="photo/images (4).jfif" alt="Cookies Ice Cream" />
+      <div class="food-info">
+        <h3>Cookies Ice Cream</h3>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="photo/images (5).jfif" alt="Bubble waffle" />
+      <div class="food-info">
+        <h3>Bubble waffle</h3>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="photo/RFO-1400x919-classic-chocolate-mousse-69ef9c9c-5bfb-4750-80e1-31aafbd80821-0-1400x919.jpg" alt="Ice milo" />
+      <div class="food-info">
+        <h3>Ice milo</h3>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 FoodExpress. All rights reserved.
+  </footer>
+
+</body>
+</html>

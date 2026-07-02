@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - FoodExpress</title>
+  <style>
+    *,::after,::before{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body{
+                margin: 0 100px;
+                background-color: #ffeae0;
+            }
+
+            .nav{
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 30px 0;
+            }
+
+            .nav .logo h1{
+                font-weight: 600;
+                font-family: sans-serif;
+                color: #000000;
+            }
+
+            .nav .logo b{
+                color: #ff511c;
+            }
+
+            .nav ul{
+                display: flex;
+                list-style: none;
+            }
+
+            .nav ul li{
+                margin-right: 30px;
+            }
+
+            .nav ul li a{
+                text-decoration: none;
+                color: #000000;
+                font-weight: 500;
+                font-family: sans-serif;
+                font-size: 17px;
+            }
+
+            .nav ul .active::after{
+                content: '';
+                width: 50%;
+                height: 3px;
+                background-color: #ff511c;
+                display: flex;
+                position: relative;
+                margin-left: 10px;
+            }
+
+            input{
+                padding: 10px 20px;
+                cursor: pointer;
+                font-weight: 600;
+            }
+
+            .signin{
+                background: transparent;
+                border: none;
+            }
+
+            .signup{
+                background: #ff511c;
+                color: #ffffff;
+                outline: none;
+                border: none;
+                border-radius: 5px;
+            }
+            
+            .content{
+                display: grid;
+                grid-template-columns: 50% auto;
+                gap: 30px;
+                margin-top: 120px;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+            }
+
+            .content .content-left{
+                display: block;
+                width: 100%;
+            }
+
+            .content .content-left .info{
+                max-width: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .content .content-left .info h2{
+                font-size: 60px;
+                font-family: sans-serif;
+                margin-bottom: 30px;
+            }
+
+            .content .content-left .info p{
+                font-size: 23px;
+                line-height: 2pc;
+                margin-bottom: 30px;
+                font-family: sans-serif;
+            }
+
+            .content .content-left button{
+                padding: 10px 23px;
+                background-color: #ff511c;
+                color: #ffffff;
+                border-radius: 5px;
+                border: none;
+                cursor: pointer;
+            }
+
+            .content .content-left button:hover{
+                background-color:rgb(255, 143, 69);
+                color: #000000;
+            }
+
+            .content .content-right{
+                display: block;
+                width: 100%;
+            }
+
+            .content .content-right img{
+                width: 400px;
+                height: auto;
+                position: relative;
+                user-select: none;
+                animation: rotate 10s linear infinite;
+            }
+
+            @keyframes rotate{
+                0%{
+                    transform: rotate(0deg);
+                }
+                100%{
+                    transform: rotate(360deg);
+                }
+            }
+
+    .about-section {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .about-section h2 {
+      color: #ff6f61;
+      margin-bottom: 20px;
+    }
+
+    .about-section p {
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #000000;
+      color: white;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2em;
+      }
+
+      .about-section {
+        margin: 20px;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+        <section class="menu">
+            <div class="nav">
+                <div class="logo"> <h1> Food </h1></div>
+                    <ul>
+                        <li> <a href="home.html"> Home </a></li>
+                        <li> <a href="menu.html"> Menu </a></li>
+                        <li> <a href="service.html"> Service </a></li>
+                        <li> <a href="about.html"> About </a> </li>
+                        <li> <a href="gallery.html"> Gallery </a></li>
+                    </ul>
+                <div>
+                    <a href="login.html"> <input class="signin" type="submit" value="Log In" name="signin"> </a>
+                    <a href="sign up,in.html"> <input class="signup" type="submit" value="Sign Up"name="signup"> </a>
+                </div>
+            </div>
+        </section>
+
+  <div class="about-section">
+    <h2>About Us</h2>
+    <p>Welcome to FoodExpress, your number one source for delicious food delivered straight to your door. We’re dedicated to giving you the best online food ordering experience, with a focus on fast delivery, top-quality meals, and exceptional customer service.</p>
+    
+    <p>Founded in 2022, FoodExpress has come a long way from its beginnings in a small kitchen. When we first started out, our passion for tasty, easy-to-access food drove us to start this platform so that FoodExpress can offer you mouthwatering meals from your favorite restaurants.</p>
+    
+    <p>We hope you enjoy our service as much as we enjoy offering it to you. If you have any questions or feedback, please don't hesitate to contact us.</p>
+  </div>
+
+  <footer>
+    &copy; 2025 FoodExpress. All rights reserved.
+  </footer>
+
+</body>
+</html>

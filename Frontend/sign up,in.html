@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Sign Up | Food.io</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(120deg,#ffede4,#ffd2b8,#ffb38a);
+  overflow:hidden;
+}
+
+/* floating blur shapes */
+body::before,
+body::after{
+  content:'';
+  position:absolute;
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  filter:blur(80px);
+  z-index:0;
+}
+
+body::before{
+  background:#ff6a00;
+  top:-80px;
+  left:-80px;
+}
+
+body::after{
+  background:#ffb347;
+  bottom:-80px;
+  right:-80px;
+}
+
+.container{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:420px;
+  padding:20px;
+}
+
+.form-box{
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius:20px;
+  padding:40px 30px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.15);
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.close-btn{
+  position:absolute;
+  right:20px;
+  top:15px;
+  font-size:26px;
+  color:#fff;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.close-btn:hover{
+  color:#ff3d00;
+  transform:scale(1.2);
+}
+
+h1{
+  text-align:center;
+  color:#fff;
+  margin-bottom:30px;
+  font-size:28px;
+  letter-spacing:1px;
+}
+
+.input-field{
+  display:flex;
+  align-items:center;
+  background:rgba(255,255,255,0.25);
+  border-radius:12px;
+  padding:12px 15px;
+  margin:15px 0;
+  transition:0.3s;
+}
+
+.input-field:hover{
+  transform:scale(1.02);
+  background:rgba(255,255,255,0.35);
+}
+
+.input-field box-icon{
+  margin-right:10px;
+  color:#fff;
+}
+
+input{
+  width:100%;
+  border:none;
+  outline:none;
+  background:transparent;
+  color:#fff;
+  font-size:15px;
+}
+
+input::placeholder{
+  color:rgba(255,255,255,0.8);
+}
+
+.password-toggle{
+  cursor:pointer;
+  color:#fff;
+}
+
+.btn-submit{
+  width:100%;
+  padding:14px;
+  margin-top:20px;
+  border:none;
+  border-radius:12px;
+  background: linear-gradient(135deg,#ff512f,#ff8a00);
+  color:white;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 10px 20px rgba(255,81,47,0.3);
+}
+
+.btn-submit:hover{
+  transform:translateY(-2px);
+  box-shadow:0 15px 25px rgba(255,81,47,0.4);
+}
+
+p{
+  color:#fff;
+  font-size:13px;
+  margin-top:10px;
+  text-align:center;
+}
+
+p a{
+  color:#fff;
+  font-weight:600;
+  text-decoration:underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="form-box">
+
+    <a href="home.html" class="close-btn">×</a>
+
+    <h1>Create Account</h1>
+
+    <form id="signupForm">
+
+      <div class="input-field">
+        <box-icon name="user" color="white"></box-icon>
+        <input type="text" name="name" placeholder="First Name" required>
+      </div>
+
+      <div class="input-field">
+        <box-icon name="mail-send" color="white"></box-icon>
+        <input type="email" name="email" placeholder="Email Address" required>
+      </div>
+
+      <div class="input-field">
+        <box-icon name="lock-alt" color="white"></box-icon>
+        <input id="password" type="password" name="password" placeholder="Password" required>
+        <box-icon id="togglePassword" name="show" color="white" class="password-toggle"></box-icon>
+      </div>
+
+      <p>Already have an account? <a href="login.html">Sign In</a></p>
+
+      <button class="btn-submit" type="submit">Sign Up</button>
+    </form>
+
+  </div>
+</div>
+
+<script>
+// password toggle
+const toggle = document.getElementById("togglePassword");
+const pass = document.getElementById("password");
+
+toggle.addEventListener("click", () => {
+  const isHidden = pass.type === "password";
+  pass.type = isHidden ? "text" : "password";
+  toggle.setAttribute("name", isHidden ? "hide" : "show");
+});
+
+// submit
+document.getElementById("signupForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const data = Object.fromEntries(new FormData(e.target).entries());
+
+  try {
+    const res = await fetch("http://localhost:3000/auth/signup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    const result = await res.json();
+
+    if (res.ok) {
+      alert("Welcome to Food.io 🎉");
+      window.location.href = "menu.html";
+    } else {
+      alert(result.message || "Signup failed");
+    }
+
+  } catch (err) {
+    alert("Server error");
+  }
+});
+</script>
+
+</body>
+</html>

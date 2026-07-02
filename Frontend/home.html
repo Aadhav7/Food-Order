@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BITE GO | Home</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#fff8f3;
+color:#333;
+}
+
+img{
+display:block;
+max-width:100%;
+}
+
+/* NAVBAR */
+
+header{
+width:100%;
+background:#fff;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.navbar{
+width:90%;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:8px 30px;
+Backdrop-filter: blur(5px);
+box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.logo{
+height: 100px;
+font-size:34px;
+font-weight:700;
+}
+
+.logo span{
+color:#ff5722;
+}
+
+.menu{
+display:flex;
+list-style:none;
+gap:28px;
+}
+
+.menu li a{
+text-decoration:none;
+color:#333;
+font-size:17px;
+font-weight:500;
+transition:.3s;
+}
+
+.menu li a:hover{
+color:#ff5722;
+}
+
+.right{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.search{
+padding:10px 15px;
+border-radius:30px;
+border:1px solid #ddd;
+outline:none;
+width:200px;
+}
+
+.admin-btn{
+background:#222;
+color:#fff;
+border:none;
+padding:11px 22px;
+border-radius:30px;
+cursor:pointer;
+font-size:15px;
+transition:.3s;
+}
+
+.admin-btn:hover{
+background:#ff5722;
+}
+
+.login-btn{
+background:#ff5722;
+color:#fff;
+border:none;
+padding:11px 22px;
+border-radius:30px;
+cursor:pointer;
+font-size:15px;
+transition:.3s;
+}
+
+.login-btn:hover{
+background:#e64a19;
+}
+
+/* HERO */
+
+.hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:80px 8%;
+flex-wrap:wrap;
+gap:40px;
+background:linear-gradient(135deg,#fff8f3 0%,#fff1e5 100%);
+}
+
+.hero-text{
+max-width:550px;
+}
+
+.hero-text h3{
+color:#ff5722;
+font-size:22px;
+margin-bottom:15px;
+}
+
+.hero-text h1{
+font-size:60px;
+line-height:70px;
+margin-bottom:20px;
+}
+
+.hero-text p{
+font-size:17px;
+line-height:30px;
+margin-bottom:35px;
+color:#666;
+}
+
+.hero-btn{
+padding:15px 35px;
+border:none;
+background:#ff5722;
+color:#fff;
+font-size:17px;
+border-radius:40px;
+cursor:pointer;
+transition:.3s;
+}
+
+.hero-btn:hover{
+background:#222;
+}
+
+.hero img{
+width:500px;
+height:360px;
+max-width:100%;
+animation:float 3s ease-in-out infinite;
+border-radius:20px;
+object-fit:cover;
+box-shadow:0 25px 50px rgba(56,29,12,.18);
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0);}
+}
+
+/* Categories */
+
+.title{
+text-align:center;
+font-size:38px;
+margin-top:40px;
+color:#ff5722;
+}
+
+.categories{
+padding:70px 8%;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:25px;
+}
+
+.cat{
+background:#fff;
+padding:25px;
+text-align:center;
+border-radius:16px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+transition:.3s;
+overflow:hidden;
+}
+
+.cat:hover{
+transform:translateY(-10px);
+}
+
+.cat img{
+width:100%;
+height:145px;
+border-radius:14px;
+object-fit:cover;
+margin-bottom:15px;
+}
+
+.cat h3{
+font-size:20px;
+}
+
+/* Featured Foods */
+
+.featured{
+padding:30px 8% 80px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:28px;
+}
+
+.food-card{
+background:#fff;
+border-radius:16px;
+overflow:hidden;
+box-shadow:0 8px 24px rgba(0,0,0,.08);
+transition:.3s;
+}
+
+.food-card:hover{
+transform:translateY(-8px);
+box-shadow:0 18px 35px rgba(0,0,0,.12);
+}
+
+.food-card img{
+width:100%;
+height:210px;
+object-fit:cover;
+}
+
+.food-info{
+padding:20px;
+}
+
+.food-info h3{
+font-size:21px;
+margin-bottom:8px;
+color:#222;
+}
+
+.food-info p{
+font-size:14px;
+line-height:24px;
+color:#666;
+margin-bottom:14px;
+}
+
+.price-row{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:14px;
+}
+
+.price{
+font-size:19px;
+font-weight:700;
+color:#ff5722;
+}
+
+.add-btn{
+border:none;
+background:#ff5722;
+color:#fff;
+padding:10px 16px;
+border-radius:30px;
+font-size:14px;
+cursor:pointer;
+transition:.3s;
+}
+
+.add-btn:hover{
+background:#222;
+}
+
+@media(max-width:900px){
+
+.navbar{
+flex-direction:column;
+gap:20px;
+}
+
+.menu{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.hero{
+text-align:center;
+justify-content:center;
+}
+
+.hero-text h1{
+font-size:45px;
+line-height:55px;
+}
+
+.right{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.search{
+width:100%;
+}
+
+}
+
+@media(max-width:600px){
+
+.hero{
+padding:55px 6%;
+}
+
+.hero-text h1{
+font-size:36px;
+line-height:46px;
+}
+
+.hero img{
+height:260px;
+}
+
+.title{
+font-size:31px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="navbar">
+
+<div class="logo">
+Bite <span>GO</span>
+</div>
+
+<ul class="menu">
+
+<li><a href="home.html">Home</a></li>
+
+<li><a href="menu.html">Menu</a></li>
+
+<li><a href="service.html">Service</a></li>
+
+<li><a href="about.html">About</a></li>
+
+<li><a href="gallery.html">Gallery</a></li>
+
+<li><a href="contact.html">Contact</a></li>
+
+</ul>
+
+<div class="right">
+
+<input type="text" placeholder="Search Food..." class="search">
+
+<a href="admin.html">
+<button class="admin-btn">Admin</button>
+</a>
+
+<a href="login.html">
+<button class="login-btn">Login</button>
+</a>
+
+</div>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h3>Welcome To BITE GO</h3>
+
+<h1>Delicious Food Delivered To Your Door</h1>
+
+<p>
+Fresh ingredients, professional chefs, quick delivery and amazing taste.
+Order your favourite food online anytime.
+</p>
+
+<button class="hero-btn">
+Order Now
+</button>
+
+</div>
+
+<img src="photo/banner-3.jpg" alt="Indian thali meal on wooden table">
+
+</section>
+
+<h2 class="title">Food Categories</h2>
+
+<section class="categories">
+
+<div class="cat">
+<img src="photo/23b94c5699b7b6487ff13c91b5e04e83.jpg" alt="Loaded burger">
+<h3>Burger</h3>
+</div>
+
+<div class="cat">
+<img src="photo/pizza-boom-jamon.jpg" alt="Pizza">
+<h3>Pizza</h3>
+</div>
+
+<div class="cat">
+<img src="photo/Malabar_Biriyani.jpg" alt="Malabar biriyani">
+<h3>Fried Rice</h3>
+</div>
+
+<div class="cat">
+<img src="photo/Carrot-Cake-Muffins-hero-107-ab28ca5d24284117b9cf9bf2d1a93a0b.jpg" alt="Bakery muffins">
+<h3>Bakery</h3>
+</div>
+
+<div class="cat">
+<img src="photo/5887501-d1380073edaa4bb9b42e22efcb35c54c.jpg" alt="Waffles with berries">
+<h3>Breakfast</h3>
+</div>
+
+<div class="cat">
+<img src="photo/ai-generated-south-indian-food-idli-sambar-with-coconut-chutney-photo.jpg" alt="Idli sambar">
+<h3>South Indian</h3>
+</div>
+
+</section>
+
+<h2 class="title">Popular Food Items</h2>
+
+<section class="featured">
+
+<div class="food-card">
+<img src="photo/352faeb5-95f6-41e6-af4c-24ac02b46511-fried-chicken.jpg" alt="Crispy fried chicken">
+<div class="food-info">
+<h3>Crispy Fried Chicken</h3>
+<p>Golden crunchy chicken served hot with dipping sauce.</p>
+<div class="price-row">
+<span class="price">$12.99</span>
+<button class="add-btn">Add Order</button>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="photo/Malabar-Parota.jpg" alt="Malabar parota">
+<div class="food-info">
+<h3>Malabar Parota</h3>
+<p>Flaky layered parota with rich curry and creamy raita.</p>
+<div class="price-row">
+<span class="price">$8.49</span>
+<button class="add-btn">Add Order</button>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="photo/637006193676361092I4ZOPv.jpg" alt="Spicy food wrap">
+<div class="food-info">
+<h3>Spicy Roll Wrap</h3>
+<p>Soft wrap filled with spiced filling, onions and chutney.</p>
+<div class="price-row">
+<span class="price">$7.99</span>
+<button class="add-btn">Add Order</button>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="photo/360_F_1129325148_hkRcTRcqCAnCKxG308KiolHCQMi1mBcm.jpg" alt="French fries">
+<div class="food-info">
+<h3>Loaded Fries</h3>
+<p>Crispy fries seasoned and ready for a quick snack.</p>
+<div class="price-row">
+<span class="price">$4.99</span>
+<button class="add-btn">Add Order</button>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="photo/340725_sld.jpg" alt="Chef special plated dish">
+<div class="food-info">
+<h3>Chef Special Plate</h3>
+<p>A restaurant-style plate with bold flavor and fresh garnish.</p>
+<div class="price-row">
+<span class="price">$14.50</span>
+<button class="add-btn">Add Order</button>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="photo/140286_HomemadeDogFood_DDMFS_Beauty_011-c71737ec9ea144b19a2a308e6dc1c90a.jpg" alt="Rice and vegetables bowl">
+<div class="food-info">
+<h3>Rice Veg Bowl</h3>
+<p>Warm rice bowl with vegetables and a balanced homestyle taste.</p>
+<div class="price-row">
+<span class="price">$9.99</span>
+<button class="add-btn">Add Order</button>
+</div>
+</div>
+</div>
+
+</section>
+
+</body>
+</html>

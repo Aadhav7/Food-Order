@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *,::after,::before{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            margin: 0 100px;
+            background-color: #ffeae0;
+        }
+
+        .nav{
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0;
+        }
+
+        .nav .logo h1{
+            font-weight: 600;
+            font-family: sans-serif;
+            color: #000000;
+        }
+
+        .nav .logo b{
+            color: #ff511c;
+        }
+
+        .nav ul{
+            display: flex;
+            list-style: none;
+        }
+
+        .nav ul li{
+            margin-right: 30px;
+        }
+
+        .nav ul li a{
+            text-decoration: none;
+            color: #000000;
+            font-weight: 500;
+            font-family: sans-serif;
+            font-size: 17px;
+        }
+
+        .nav ul .active::after{
+            content: '';
+            width: 50%;
+            height: 3px;
+            background-color: #ff511c;
+            display: flex;
+            position: relative;
+            margin-left: 10px;
+        }
+
+        /* New Navbar Buttons Style */
+        .navbar-buttons button {
+            padding: 7px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .signin{
+            background: transparent;
+            border: 2px solid #ff511c; /* Added border for signin */
+            color: #ff511c; /* Set text color for signin */
+        }
+
+        .signin:hover {
+            background-color: #ff511c;
+            color: #ffffff;
+        }
+
+        .signup{
+            background: #ff511c;
+            color: #ffffff;
+            outline: none;
+            border: 2px solid #ff511c; /* Keep solid border for signup */
+        }
+
+        .signup:hover {
+            background-color: rgb(255, 143, 69);
+            border-color: rgb(255, 143, 69); /* Match hover background */
+            color: #000000;
+        }
+        
+        .content{
+            display: grid;
+            grid-template-columns: 50% auto;
+            gap: 30px;
+            margin-top: 120px;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .content .content-left{
+            display: block;
+            width: 100%;
+        }
+
+        .content .content-left .info{
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content .content-left .info h2{
+            font-size: 60px;
+            font-family: sans-serif;
+            margin-bottom: 30px;
+        }
+
+        .content .content-left .info p{
+            font-size: 23px;
+            line-height: 2pc;
+            margin-bottom: 30px;
+            font-family: sans-serif;
+        }
+
+        .content .content-left button{
+            padding: 10px 23px;
+            background-color: #ff511c;
+            color: #ffffff;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .content .content-left button:hover{
+            background-color:rgb(255, 143, 69);
+            color: #000000;
+        }
+
+        .content .content-right{
+            display: block;
+            width: 100%;
+        }
+
+        .content .content-right img{
+            width: 400px;
+            height: auto;
+            position: relative;
+            user-select: none;
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate{
+            0%{
+                transform: rotate(0deg);
+            }
+            100%{
+                transform: rotate(360deg);
+            }
+        }
+
+        header {
+            background-color: #ff6b6b;
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+
+        main {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .menu-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .menu-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin: 15px;
+            padding: 20px;
+            width: 300px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-card img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            height: 200px; /* Added for consistent image height */
+            object-fit: cover; /* Ensures image fills the space without distortion */
+        }
+
+        .menu-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            color: #ff6b6b;
+        }
+
+        .menu-card p {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .menu-card button {
+            background-color: #ff6b6b;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .menu-card button:hover {
+            background-color: #ff4757;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .menu-card {
+                width: 90%;
+                margin: 15px auto;
+            }
+            header h1{
+                font-size: 2em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .menu-card h3{
+                font-size: 1.5em;
+            }
+            .menu-card p{
+                font-size: 1em;
+            }
+        }
+
+        /* Modal Popup Style */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            overflow: auto;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 20px;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 10px;
+            position: relative;
+            animation: popUp 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        @keyframes popUp {
+            from {transform: scale(0.8); opacity: 0;}
+            to {transform: scale(1); opacity: 1;}
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px; right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .popup-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .modal-content h2 {
+            font-size: 24px;
+            color: #ff6b6b;
+            margin: 10px 0;
+        }
+
+        .modal-content p {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .modal-content label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+
+        .modal-content input[type="number"],
+        .modal-content textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+        }
+
+        .modal-content textarea {
+            resize: none;
+            height: 80px;
+        }
+
+        .payment-method {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .final-buy {
+            background-color: #ff6b6b;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .final-buy:hover {
+            background-color: #ff4757;
+        }
+    </style>
+</head>
+<body>
+    <section class="menu">
+        <div class="nav">
+            <div class="logo"> <h1> Food <b>.</b></h1></div>
+            <ul>
+                <li> <a href="home.html"> Home </a></li>
+                <li> <a href="menu.html"> Menu </a></li>
+                <li> <a href="service.html"> Service </a></li>
+                <li> <a href="about.html"> About </a> </li>
+                <li> <a href="gallery.html"> Gallery </a></li>
+                <li> <a href="C:\food\order.html"> Order </a></li>
+            </ul>
+            <div class="navbar-buttons">
+                <a href="login.html"> <button class="signin" type="button">Log In</button> </a>
+                <a href="sign up,in.html"> <button class="signup" type="button">Sign Up</button> </a>
+            </div>
+        </div>
+    </section>
+    <header>
+        <h1>Our Menu</h1>
+    </header>
+    <main>
+        <p>Explore our delicious dishes and place your order!</p>
+        <section class="menu-section">
+            <div class="menu-card">
+                <img src="photo/pizza-boom-jamon.jpg" alt="Pizza" />
+                <h3>Pizza</h3>
+                <p>Delicious pizza with various toppings.</p>
+                <p>RS.2200</p>
+                
+                <button onclick="orderNow('Pizza', '2200', 'photo/pizza-boom-jamon.jpg')">Buy</button>
+            </div>
+            <div class="menu-card">
+                <img src="photo/bruger.png" alt="Burger" />
+                <h3>Burger</h3>
+                <p>Classic burger with cheese and fries.</p>
+                <p>RS.1600</p>
+                <button onclick="orderNow('Pizza', '2200', 'photo/pizza-boom-jamon.jpg')">Buy</button>
+            </div>
+            <div class="menu-card">
+                <img src="photo/Salad_platter.jpg" alt="Salad" />
+                <h3>Salad</h3>
+                <p>Fresh and healthy salad with dressing.</p>
+                <p>RS.400</p>
+              <button onclick="orderNow('Pizza', '2200', 'photo/pizza-boom-jamon.jpg')">Buy</button>
+            </div>
+            <div class="menu-card">
+                <img src="photo/Vegetarian-Penne-Arrabiata-Pasta.jpg" alt="Pasta" />
+                <h3>Pasta</h3>
+                <p>Delicious pasta with tomato sauce.</p>
+                <p>RS.550</p>
+                <button> Buy </button>
+            </div>
+            <div class="menu-card">
+                <img src="photo/Malabar_Biriyani.jpg" alt="Rice" />
+                <h3>Rice</h3>
+                <p>Rice and Curry for veg.</p>
+                <p>RS.350</p>
+                <button> Buy </button>
+            </div>
+            <div class="menu-card">
+                <img src="photo/Malabar-Parota.jpg" alt="Rotty" />
+                <h3>Rotty</h3>
+                <p>Delicious rotty with chicken curry.</p>
+                <p>RS.250</p>
+                <button> Buy </button>
+            </div>
+            <div class="menu-card">
+                <img src="photo/Carbonara-arancini-514baed.jpg" alt="Cutlat" />
+                <h3>Cutlat</h3>
+                <p>Delicious cutlat and potato curry.</p>
+                <p>RS.180</p>
+                <button> Buy </button>
+            </div>
+            <div class="menu-card">
+                <img src="photo/Paav-Bhaji-1024x538.jpg" alt="Paav Bhaji" />
+                <h3>Paav Bhaji</h3>
+                <p>Mashed vegetables and tastes </p>
+                <p>RS.550</p>
+                <button> Buy </button>
+            </div>
+            <div class="menu-card">
+                <img src="photo/Carrot-Cake-Muffins-hero-107-ab28ca5d24284117b9cf9bf2d1a93a0b.jpg" alt="Cake" />
+                <h3>Cake</h3>
+                <p>Delicious chocolate mousse cake.</p>
+                <p>RS.250</p>
+                <button> Buy </button>
+            </div>
+            <div class="menu-card">
+                <img src="photo/depositphotos_549540848-stock-photo-puttu-raw-rice-puttu-arisi.jpg" alt="Puttu" />
+                <h3>Puttu</h3>
+                <p>Kerala special breakfast items.</p>
+                <p>RS.500</p>
+                <button> Buy </button>
+            </div>
+        </section>
+    </main>
+
+    <div id="popupModal" class="modal">
+        <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <img id="popupItemImage" src="" alt="Food" class="popup-img">
+        <h2 id="popupItemName">Item Name</h2>
+        <p id="popupItemPrice">Price</p>
+    
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity" min="1" value="1">
+    
+        <label for="address">Delivery Address:</label>
+        <textarea id="address" placeholder="Enter your address"></textarea>
+    
+        <label>Payment Method:</label>
+        <div class="payment-method">
+            <input type="radio" id="cash" name="payment" value="Cash" checked>
+            <label for="cash">Cash</label>
+            <input type="radio" id="card" name="payment" value="Card">
+            <label for="card">Card</label>
+        </div>
+    
+        <button class="final-buy">Confirm Purchase</button>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById("popupModal");
+        const itemName = document.getElementById("popupItemName");
+        const itemPrice = document.getElementById("popupItemPrice");
+        const itemImage = document.getElementById("popupItemImage");
+        const closeBtn = document.querySelector(".close-btn");
+        
+        // Open modal and fill with data
+        document.querySelectorAll(".menu-card button").forEach(button => {
+            button.addEventListener("click", function () {
+                const card = this.closest(".menu-card");
+                const name = card.querySelector("h3").innerText;
+                const price = card.querySelectorAll("p")[1].innerText;
+                const imageSrc = card.querySelector("img").src;
+        
+                itemName.innerText = name;
+                itemPrice.innerText = price;
+                itemImage.src = imageSrc;
+                modal.style.display = "block";
+            });
+        });
+        
+        // Close modal
+        closeBtn.onclick = () => modal.style.display = "none";
+        window.onclick = (e) => {
+            if (e.target == modal) modal.style.display = "none";
+        };
+
+        /*last js*/
+        document.querySelector('.final-buy').addEventListener('click', function() {
+        const qty = document.getElementById('quantity').value;
+        const addr = document.getElementById('address').value;
+        const payment = document.querySelector('input[name="payment"]:checked').value;
+
+        if (!addr.trim()) {
+            alert('Please enter your delivery address.');
+            return;
+        }
+
+        alert(`Thank you for your order!\n\nItem: ${itemName.innerText}\nQuantity: ${qty}\nPayment: ${payment}`);
+        modal.style.display = 'none';
+        });
+
+    </script>
+
+    <script>
+        const API_BASE = 'http://localhost:3000';
+        let selectedItem = null;
+
+        async function loadMenuFromAdmin() {
+            try {
+                const response = await fetch(`${API_BASE}/api/menu`);
+                if (!response.ok) return;
+
+                const items = await response.json();
+                const availableItems = items.filter(item => item.available);
+                const menuSection = document.querySelector('.menu-section');
+
+                if (!availableItems.length || !menuSection) return;
+
+                menuSection.innerHTML = availableItems.map(item => `
+                    <div class="menu-card">
+                        <img src="${item.image}" alt="${item.name}" />
+                        <h3>${item.name}</h3>
+                        <p>${item.description}</p>
+                        <p>RS.${item.price}</p>
+                        <button type="button" data-id="${item._id}">Buy</button>
+                    </div>
+                `).join('');
+
+                menuSection.querySelectorAll('button').forEach(button => {
+                    button.addEventListener('click', function () {
+                        const card = this.closest('.menu-card');
+                        selectedItem = availableItems.find(item => item._id === this.dataset.id);
+
+                        itemName.innerText = selectedItem.name;
+                        itemPrice.innerText = `RS.${selectedItem.price}`;
+                        itemImage.src = selectedItem.image;
+                        modal.style.display = 'block';
+                    });
+                });
+            } catch (error) {
+                console.error('Menu load error:', error);
+            }
+        }
+
+        function connectOrderApi() {
+            const oldButton = document.querySelector('.final-buy');
+            const newButton = oldButton.cloneNode(true);
+            oldButton.parentNode.replaceChild(newButton, oldButton);
+
+            newButton.addEventListener('click', async function() {
+                const qty = document.getElementById('quantity').value;
+                const addr = document.getElementById('address').value;
+                const payment = document.querySelector('input[name="payment"]:checked').value;
+
+                if (!addr.trim()) {
+                    alert('Please enter your delivery address.');
+                    return;
+                }
+
+                if (!selectedItem) {
+                    selectedItem = {
+                        name: itemName.innerText,
+                        price: Number(itemPrice.innerText.replace(/[^0-9.]/g, '')),
+                    };
+                }
+
+                try {
+                    const response = await fetch(`${API_BASE}/api/orders`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            itemName: selectedItem.name,
+                            price: Number(selectedItem.price),
+                            quantity: Number(qty),
+                            address: addr,
+                            payment,
+                        }),
+                    });
+
+                    const result = await response.json().catch(() => ({}));
+                    if (!response.ok) {
+                        throw new Error(result.message || 'Order failed.');
+                    }
+
+                    alert(`Thank you for your order!\n\nItem: ${selectedItem.name}\nQuantity: ${qty}\nPayment: ${payment}`);
+                    modal.style.display = 'none';
+                    document.getElementById('address').value = '';
+                    document.getElementById('quantity').value = '1';
+                } catch (error) {
+                    alert(error.message);
+                }
+            });
+        }
+
+        loadMenuFromAdmin();
+        connectOrderApi();
+    </script>
+      
+
+    <footer>
+        <p>&copy; 2025 Our Restaurant. All rights reserved.</p>
+    </footer>
+</body>
+</html>

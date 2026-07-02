@@ -1,0 +1,114 @@
+<!-- order.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Now</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f8f8f8;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .order-container {
+      max-width: 600px;
+      background-color: white;
+      padding: 20px;
+      margin: 40px auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #ff6b6b;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 20px;
+      background-color: #ff6b6b;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #ff4757;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="order-container">
+    <h2>Complete Your Order</h2>
+    <img id="foodImage" src="" alt="Food Image">
+    <p><strong>Item:</strong> <span id="foodName"></span></p>
+    <p><strong>Price:</strong> Rs. <span id="foodPrice"></span></p>
+
+    <label for="quantity">Quantity</label>
+    <input type="number" id="quantity" value="1" min="1">
+
+    <label for="address">Delivery Address</label>
+    <textarea id="address" rows="4" placeholder="Enter your address"></textarea>
+
+    <label>Payment Method</label>
+    <select id="payment">
+      <option value="Cash on Delivery">Cash on Delivery</option>
+      <option value="Credit Card">Credit Card</option>
+      <option value="UPI">UPI</option>
+    </select>
+
+    <button onclick="submitOrder()">Place Order</button>
+  </div>
+
+  <script>
+    // Load data from URL
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById('foodName').innerText = params.get('name');
+    document.getElementById('foodPrice').innerText = params.get('price');
+    document.getElementById('foodImage').src = params.get('image');
+
+    function submitOrder() {
+      const name = params.get('name');
+      const price = params.get('price');
+      const qty = document.getElementById('quantity').value;
+      const addr = document.getElementById('address').value;
+      const payment = document.getElementById('payment').value;
+
+      if (!addr.trim()) {
+        alert('Please enter your address');
+        return;
+      }
+
+      alert(`✅ Order Confirmed!\n\nItem: ${name}\nQty: ${qty}\nPrice: Rs.${price}\nPayment: ${payment}\nDelivery to: ${addr}`);
+      window.location.href = "home.html"; // Redirect after order
+    }
+  </script>
+
+</body>
+</html>

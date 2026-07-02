@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login | Food.io</title>
+  <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      box-sizing: border-box;
+    }
+
+    .container {
+      width: 100%;
+      height: 100vh;
+      background-image:
+        linear-gradient(rgba(255, 234, 224, 0.8), rgba(236, 164, 122, 0.8)),
+        url('d8d1f89a1dda4422b078da852211e942.jpg');
+      background-position: center;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+
+    .form-box {
+      width: 100%;
+      max-width: 450px;
+      background: #fff;
+      padding: 50px 60px 70px;
+      text-align: center;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #999;
+      text-decoration: none;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.3s ease;
+    }
+
+    .close-btn:hover {
+      color: #ff511c;
+    }
+
+    .form-box h1 {
+      font-size: 30px;
+      margin-bottom: 60px;
+      color: #ff511c;
+      position: relative;
+    }
+
+    .form-box h1::after {
+      content: '';
+      width: 30px;
+      height: 4px;
+      border-radius: 3px;
+      background: #ff511c;
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .input-field {
+      background: #eaeaea;
+      margin: 15px 0;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      padding-left: 15px;
+    }
+
+    .input-field box-icon {
+      margin-right: 15px;
+      color: #999;
+      min-width: 24px;
+      min-height: 24px;
+    }
+
+    input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 18px 15px;
+      font-size: 16px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #999;
+      font-size: 22px;
+      user-select: none;
+      transition: color 0.3s ease;
+    }
+
+    .password-toggle:hover {
+      color: #ff511c;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: #ff511c;
+      color: #fff;
+      height: 45px;
+      border-radius: 25px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 20px;
+      transition: background 0.3s ease;
+    }
+
+    .btn-submit:hover {
+      background: #e04810;
+    }
+
+    form p {
+      text-align: left;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    form p a {
+      text-decoration: none;
+      color: #ff511c;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="form-box">
+      <a href="home.html" class="close-btn" title="Go to Home">×</a>
+      <h1>Login</h1>
+      <form id="loginForm" autocomplete="off">
+        <div class="input-field">
+          <box-icon name="mail" type="solid"></box-icon>
+          <input type="email" name="email" placeholder="Sample@gmail.com" required autocomplete="email" />
+        </div>
+
+        <div class="input-field" style="position: relative;">
+          <box-icon name="lock-alt" type="solid"></box-icon>
+          <input
+            id="password"
+            type="password"
+            name="password"
+            placeholder="Password"
+            required
+            autocomplete="current-password"
+          />
+          <box-icon
+            name="show"
+            type="solid"
+            id="togglePassword"
+            class="password-toggle"
+            title="Show/Hide Password"
+            role="button"
+            tabindex="0"
+            aria-label="Toggle password visibility"
+          ></box-icon>
+        </div>
+
+        <p>Don't have an account? <a href="sign up,in.html">Sign Up</a></p>
+
+        <button type="submit" class="btn-submit">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Toggle password visibility
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+
+    togglePassword.addEventListener('click', () => {
+      const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      passwordInput.setAttribute('type', type);
+      togglePassword.setAttribute('name', type === 'text' ? 'hide' : 'show');
+    });
+
+    togglePassword.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        togglePassword.click();
+      }
+    });
+
+    // Handle login form submission
+    const loginForm = document.getElementById('loginForm');
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(loginForm);
+      const data = Object.fromEntries(formData.entries());
+
+      try {
+        const response = await fetch('http://localhost:3000/auth/login', { // <-- replace with your backend URL
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          alert('Login successful! Redirecting to menu...');
+          // You can save tokens or user data here if needed
+          window.location.href = 'menu.html';
+        } else {
+          alert(result.message || 'Login failed. Please check your credentials.');
+        }
+      } catch (error) {
+        console.error('Login error:', error);
+        alert('Server error, please try again later.');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Food IO</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #fff;
+    }
+
+    .container {
+      width: 100%;
+    }
+
+    /* Rounded Compact Navbar */
+    .navbar {
+      margin: 0px auto 20px auto;
+      padding: 8px 30px;
+      max-width: 1100px;
+      background: rgba(165, 151, 149, 0.699);
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(5px);
+    }
+
+    /*.logo {
+      height: 100px; <!--logo-->
+      margin-right: 20px;
+      object-fit: contain;
+    }*/
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      background-color: #fceaea;
+      color: #e74c3c;
+    }
+
+    .navbar-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .navbar-buttons button {
+      padding: 7px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 20px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .signin {
+      background-color: transparent;
+      color: #e74c3c;
+      border: 2px solid #e74c3c;
+    }
+
+    .signin:hover {
+      background-color: #e74c3c;
+      color: #fff;
+    }
+
+    .signup {
+      background-color: #e74c3c;
+      color: white;
+    }
+
+    .signup:hover {
+      background-color: #c0392b;
+    }
+
+    /* Hero Section */
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .col h1 {
+      font-size: 60px;
+      color: #e74c3c;
+      margin-bottom: 20px;
+    }
+
+    .col p {
+      font-size: 18px;
+      color: #e74c3c;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .col button {
+      margin-top: 40px;
+      padding: 14px 32px;
+      font-size: 16px;
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .col button:hover {
+      background-color: #c0392b;
+    }
+
+    .col button a {
+      color: white;
+      text-decoration: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 20px;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 10px;
+        margin: 15px 0;
+      }
+
+      .navbar-buttons {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .row {
+        padding: 60px 20px;
+      }
+
+      .col h1 {
+        font-size: 42px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Navbar -->
+    <div class="navbar">
+      <img src="photo/removebg.png" class="logo" alt="Food IO Logo">
+      <nav>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="service.html">Service</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+      </nav>
+      <div class="navbar-buttons">
+        <a href="login.html"><button class="signin">Log In</button></a>
+        <a href="admin.html"><button class="signup">Admin</button></a>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="row">
+      <div class="col">
+        <h1>FOOD IO</h1>
+        <p>Hey, our delicious food is waiting for you! We are always near you with fresh items made to satisfy your taste buds.</p><br><br>
+        <button><a href="menu.html">Order Now!</a></button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
